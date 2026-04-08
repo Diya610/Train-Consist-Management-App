@@ -1,60 +1,41 @@
 package com.railway.app;
 
-import java.util.Arrays;
-
 public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
         System.out.println("===================================");
-        System.out.println("UC19 - Binary Search for Bogie ID");
+        System.out.println("UC20 - Exception Handling During Search");
         System.out.println("===================================\n");
 
-        // Create array of bogie IDs
-        String[] bogieIds = {"BG101", "BG205", "BG309", "BG412", "BG550"};
-
-        // Ensure array is sorted (VERY IMPORTANT)
-        Arrays.sort(bogieIds);
+        // Create bogie array (EMPTY scenario)
+        String[] bogieIds = {};
 
         // Search key
-        String key = "BG309";
+        String searchId = "BG101";
 
-        // Display sorted IDs
-        System.out.println("Sorted Bogie IDs:");
-        for (String id : bogieIds) {
-            System.out.print(id + " ");
+        // -------- FAIL-FAST VALIDATION --------
+        if (bogieIds.length == 0) {
+            throw new IllegalStateException("No bogies available in train. Cannot perform search.");
         }
 
-        // -------- BINARY SEARCH --------
-        int low = 0;
-        int high = bogieIds.length - 1;
+        // -------- SEARCH LOGIC (runs only if data exists) --------
         boolean found = false;
 
-        while (low <= high) {
-
-            int mid = (low + high) / 2;
-
-            int comparison = bogieIds[mid].compareTo(key);
-
-            if (comparison == 0) {
+        for (String id : bogieIds) {
+            if (id.equals(searchId)) {
                 found = true;
                 break;
-            } else if (comparison < 0) {
-                low = mid + 1;
-            } else {
-                high = mid - 1;
             }
         }
 
         // Display result
-        System.out.println("\n\nSearching for: " + key);
-
         if (found) {
-            System.out.println("Bogie ID found using Binary Search.");
+            System.out.println("Bogie ID found.");
         } else {
             System.out.println("Bogie ID NOT found.");
         }
 
-        System.out.println("\nUC19 search completed...");
+        System.out.println("\nUC20 execution completed...");
     }
 }
