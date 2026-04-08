@@ -1,12 +1,11 @@
 package com.railway.app;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class TrainConsistManagementApp {
 
-    // Reusing Bogie class from UC7
+    // Reusing Bogie class
     static class Bogie {
         String name;
         int capacity;
@@ -15,38 +14,45 @@ public class TrainConsistManagementApp {
             this.name = name;
             this.capacity = capacity;
         }
-
-        @Override
-        public String toString() {
-            return name + " (" + capacity + ")";
-        }
     }
 
     public static void main(String[] args) {
 
         System.out.println("===================================");
-        System.out.println("UC8 - Filter Passenger Bogies Using Streams");
+        System.out.println("UC9 - Group Bogies by Type");
         System.out.println("===================================\n");
 
-        // Create list of bogies (same as UC7)
+        // Create list of bogies
         List<Bogie> bogies = new ArrayList<>();
+
         bogies.add(new Bogie("Sleeper", 72));
-        bogies.add(new Bogie("AC Chair", 60));
+        bogies.add(new Bogie("AC Chair", 56));
         bogies.add(new Bogie("First Class", 24));
+        bogies.add(new Bogie("Sleeper", 70));
+        bogies.add(new Bogie("AC Chair", 60));
 
-        // Display original list
+        // Display all bogies
         System.out.println("All Bogies:");
-        System.out.println(bogies);
+        for (Bogie b : bogies) {
+            System.out.println(b.name + " -> " + b.capacity);
+        }
 
-        // STREAM + FILTER (capacity > 60)
-        List<Bogie> filteredBogies = bogies.stream()
-                .filter(b -> b.capacity > 60)
-                .collect(Collectors.toList());
+        // GROUP using Collectors.groupingBy()
+        Map<String, List<Bogie>> groupedBogies =
+                bogies.stream()
+                        .collect(Collectors.groupingBy(b -> b.name));
 
-        // Display filtered list
-        System.out.println("\nFiltered Bogies (capacity > 60):");
-        System.out.println(filteredBogies);
+        // Display grouped structure
+        System.out.println("\nGrouped Bogies:");
 
-        System.out.println("\nUC8 operations completed successfully...");
+        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
+            System.out.println("\nBogie Type: " + entry.getKey());
+
+            for (Bogie b : entry.getValue()) {
+                System.out.println("Capacity -> " + b.capacity);
+            }
+        }
+
+        System.out.println("\nUC9 grouping completed...");
     }
 }
