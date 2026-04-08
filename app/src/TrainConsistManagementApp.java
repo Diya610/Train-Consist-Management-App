@@ -1,12 +1,12 @@
 package com.railway.app;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class TrainConsistManagementApp {
 
-    // Inner Bogie class
+    // Reusing Bogie class from UC7
     static class Bogie {
         String name;
         int capacity;
@@ -25,28 +25,28 @@ public class TrainConsistManagementApp {
     public static void main(String[] args) {
 
         System.out.println("===================================");
-        System.out.println("UC7 - Sort Bogies by Capacity");
+        System.out.println("UC8 - Filter Passenger Bogies Using Streams");
         System.out.println("===================================\n");
 
-        // Create List of Bogie objects
+        // Create list of bogies (same as UC7)
         List<Bogie> bogies = new ArrayList<>();
-
-        // ADD bogies
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 60));
         bogies.add(new Bogie("First Class", 24));
 
-        // Display before sorting
-        System.out.println("Before Sorting:");
+        // Display original list
+        System.out.println("All Bogies:");
         System.out.println(bogies);
 
-        // SORT using Comparator (by capacity)
-        bogies.sort(Comparator.comparingInt(b -> b.capacity));
+        // STREAM + FILTER (capacity > 60)
+        List<Bogie> filteredBogies = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
 
-        // Display after sorting
-        System.out.println("\nAfter Sorting (by Capacity):");
-        System.out.println(bogies);
+        // Display filtered list
+        System.out.println("\nFiltered Bogies (capacity > 60):");
+        System.out.println(filteredBogies);
 
-        System.out.println("\nUC7 operations completed successfully...");
+        System.out.println("\nUC8 operations completed successfully...");
     }
 }
