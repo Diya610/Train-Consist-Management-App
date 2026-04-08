@@ -1,32 +1,52 @@
 package com.railway.app;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 public class TrainConsistManagementApp {
+
+    // Inner Bogie class
+    static class Bogie {
+        String name;
+        int capacity;
+
+        Bogie(String name, int capacity) {
+            this.name = name;
+            this.capacity = capacity;
+        }
+
+        @Override
+        public String toString() {
+            return name + " (" + capacity + ")";
+        }
+    }
 
     public static void main(String[] args) {
 
         System.out.println("===================================");
-        System.out.println("UC6 - Map Bogie to Capacity (HashMap)");
+        System.out.println("UC7 - Sort Bogies by Capacity");
         System.out.println("===================================\n");
 
-        // Create HashMap (Bogie -> Capacity)
-        Map<String, Integer> capacityMap = new HashMap<>();
+        // Create List of Bogie objects
+        List<Bogie> bogies = new ArrayList<>();
 
-        // ADD bogie capacities
-        capacityMap.put("Sleeper", 72);
-        capacityMap.put("AC Chair", 60);
-        capacityMap.put("First Class", 24);
+        // ADD bogies
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 60));
+        bogies.add(new Bogie("First Class", 24));
 
-        // Display all bogies with capacity
-        System.out.println("Bogie Capacity Details:");
+        // Display before sorting
+        System.out.println("Before Sorting:");
+        System.out.println(bogies);
 
-        for (Map.Entry<String, Integer> entry : capacityMap.entrySet()) {
-            System.out.println("Bogie: " + entry.getKey() +
-                    " | Capacity: " + entry.getValue());
-        }
+        // SORT using Comparator (by capacity)
+        bogies.sort(Comparator.comparingInt(b -> b.capacity));
 
-        System.out.println("\nUC6 operations completed successfully...");
+        // Display after sorting
+        System.out.println("\nAfter Sorting (by Capacity):");
+        System.out.println(bogies);
+
+        System.out.println("\nUC7 operations completed successfully...");
     }
 }
